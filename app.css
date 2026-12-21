@@ -2226,10 +2226,12 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 /* 2. an empty project chat is compact: the page stops reserving a full screen of
       height, so the card ends where its content ends and the composer follows it */
 @media (max-width: 1023px) {
-    .hub-chatpage:has(.hub-thread:empty) { height: auto; min-height: 0; }
-    .hub-chatpage:has(.hub-thread:empty) .hub-chat { flex: 0 0 auto; min-height: 0; }
-    .hub-chatpage:has(.hub-thread:empty) .hub-thread { flex: 0 0 auto; }
-    .hub-chatpage:has(.hub-thread:empty) .hub-composer { margin-top: 12px; }
+    /* an empty thread can still hold whitespace nodes, so the test is "no element
+       children" rather than :empty */
+    .hub-chatpage:has(.hub-thread:not(:has(*))) { height: auto; min-height: 0; }
+    .hub-chatpage:has(.hub-thread:not(:has(*))) .hub-chat { flex: 0 0 auto; min-height: 0; }
+    .hub-chatpage:has(.hub-thread:not(:has(*))) .hub-thread { flex: 0 0 auto; min-height: 0; height: 0; }
+    .hub-chatpage:has(.hub-thread:not(:has(*))) .hub-composer { margin-top: 12px; }
 }
 
 /* 3. the plus sheet reads on any surface: its own fill and its own text colours, so a
