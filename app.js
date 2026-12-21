@@ -25,7 +25,7 @@ _.default.useEffect(function(){load();var h=window.setInterval(function(){setTic
 function patch(id,fields){
 var body={fields:{}};
 for(var k in fields){body.fields[k]={stringValue:String(fields[k])}}
-return fetch(BASE+"/"+id,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error("patch-"+r.status);return r.json()});
+var qs=Object.keys(fields).map(function(k){return "updateMask.fieldPaths="+encodeURIComponent(k)}).join("&");return fetch(BASE+"/"+id+"?"+qs,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error("patch-"+r.status);return r.json()});
 }
 function decide(r,yes){
 setBusy(r.id);
@@ -44,7 +44,7 @@ if(ms<=0)return "past its wait";
 var m=Math.round(ms/60000);
 return m>=60?Math.floor(m/60)+"h "+(m%60)+"m left":m+"m left";
 }
-var list=rows||[];
+var list=(rows||[]).filter(function(r){return r.status!=="hidden"&&r.title});
 return (0,c.jsxs)("div",{children:[
 list.length===0?(0,c.jsx)("p",{className:"hub-note",children:err||"Nothing is waiting on your word."}):null,
 (0,c.jsx)("ul",{className:"hub-rows",children:list.map(function(r){
@@ -53,7 +53,7 @@ var pending=st==="waiting";
 return (0,c.jsxs)("li",{className:"hub-row",children:[
 (0,c.jsxs)("div",{className:"hub-row-body",children:[
 (0,c.jsx)("p",{className:"hub-row-title",children:r.title}),
-(0,c.jsxs)("p",{className:"hub-row-meta",children:[r.seat," \xB7 ",r.code," \xB7 ",pending?("waiting since "+String(r.waitingSince).slice(11,16)+" \xB7 "+left(r)):(st==="approved"?"approved "+String(r.answeredAt).slice(11,16):st==="working"?"working since "+String(r.startedAt).slice(11,16):st==="reported"?"reported "+String(r.reportedAt).slice(11,16)+" \xB7 waiting again":st)]}),
+(0,c.jsxs)("p",{className:"hub-row-meta",children:[r.seat||"Seat not recorded"," \xB7 ",r.code," \xB7 ",pending?("waiting since "+String(r.waitingSince).slice(11,16)+" \xB7 "+left(r)):(st==="approved"?"approved "+String(r.answeredAt).slice(11,16):st==="working"?"working since "+String(r.startedAt).slice(11,16):st==="reported"?"reported "+String(r.reportedAt).slice(11,16)+" \xB7 waiting again":st)]}),
 r.summary?(0,c.jsx)("p",{className:"hub-row-meta",children:r.summary}):null,
 st==="reported"&&r.report?(0,c.jsx)("p",{className:"hub-row-meta",children:r.report}):null,
 (0,c.jsxs)("p",{className:"hub-row-meta",children:["Record: proposed ",String(r.waitingSince).slice(11,16),r.answeredAt?" \xB7 answered "+String(r.answeredAt).slice(11,16):"",r.startedAt?" \xB7 work started "+String(r.startedAt).slice(11,16):"",r.reportedAt?" \xB7 reported "+String(r.reportedAt).slice(11,16):""]})
