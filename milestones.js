@@ -15,6 +15,10 @@
        the record shows it under way. A project's seeds are its feature history, so
        they carry a version: a newer set replaces an older one on the next open. */
     var SEED_V = 2;
+    /* a project's list carries its own version, so rebuilding one project's history
+       replaces that project's rows only and leaves every other project's ticks alone */
+    var SEED_VS = { ACCDO: 3 };
+    function seedV(code) { return SEED_VS[code] || SEED_V; }
     var SEEDS = {
         ADK: [
             /* the whole record, in the order it happened: every phase from the first
@@ -74,9 +78,102 @@
             { t: "Android and iOS builds", d: "", done: false, p: "8. Monitoring and handover, 12 Dec to now", po: 8 }
         ],
         ACCDO: [
-            { t: "Brand and platform plan delivered", d: "2026-09-29", done: true },
-            { t: "Firebase keys into the platform config", d: "", done: false },
-            { t: "Real numbers for the profile and the pitch deck", d: "", done: false }
+            /* every ask in the Accadon record, one row each: the brand and prompt phase,
+               the custom build and first live, the Playinga-parity run, the branch work,
+               and what still waits on him. Met only where it went live. */
+            { t: "Academy brand and the platform plan", d: "2026-09-29", done: true, p: "1. Brand and prompts, 28 to 29 Sep", po: 1 },
+            { t: "Website prompts v1 to v4 built from his references", done: true, p: "1. Brand and prompts, 28 to 29 Sep", po: 1 },
+            { t: "Dashboard with players, coaches, CRM, payments, skills, subscriptions, locations and a Courses tab", done: true, p: "1. Brand and prompts, 28 to 29 Sep", po: 1 },
+            { t: "Parent login with each kid's own dashboard", done: true, p: "1. Brand and prompts, 28 to 29 Sep", po: 1 },
+            { t: "Role logins with auto role detection from one mobile login", done: true, p: "1. Brand and prompts, 28 to 29 Sep", po: 1 },
+            { t: "Google sign-in", done: true, p: "1. Brand and prompts, 28 to 29 Sep", po: 1 },
+            { t: "Tournament match journal with pre and post-match notes and performance stats", done: false, p: "1. Brand and prompts, 28 to 29 Sep", po: 1 },
+            { t: "Real SMS one-time-code login (needs Firebase Blaze)", done: false, p: "1. Brand and prompts, 28 to 29 Sep", po: 1 },
+            { t: "Custom build like ADK instead of Arena", d: "2026-10-14", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Landing page with the inquiry form", d: "2026-10-15", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Live board of public tournaments as one compact status strip", d: "2026-10-15", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Five launch sports: table tennis, badminton, football, cricket, pickleball", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Per-sport research pack in one tabbed link", d: "2026-10-15", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Superadmin console with the agreed six pages", d: "2026-10-17", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Superadmin opens any academy and logs in as it, with an audit log", d: "2026-10-17", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Separate login pages for academy owners and tournament organisers", d: "2026-10-16", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Academy onboarding profile form, step by step", d: "2026-10-16", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Player and parent login and signup", d: "2026-10-17", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Packages and plans, every academy starting on a free tier", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Academy website builder with 11 templates", d: "2026-10-18", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Organisers register and run tournaments without an academy", d: "2026-10-18", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "All demo and dummy links and pages removed", d: "2026-10-18", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Draws and match scoring", d: "2026-10-18", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Coach batches and assessments", d: "2026-10-18", done: true, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Every Playinga workflow from his 44 screenshots", done: false, p: "2. Custom build and first live, 14 to 18 Oct", po: 2, s: "now" },
+            { t: "Six tournament formats", done: false, p: "2. Custom build and first live, 14 to 18 Oct", po: 2, s: "now" },
+            { t: "Organiser creation flow with a venue map picker", done: false, p: "2. Custom build and first live, 14 to 18 Oct", po: 2, s: "now" },
+            { t: "Umpire role with allocated matches", done: false, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Parent view with real rank, record and matches", done: false, p: "2. Custom build and first live, 14 to 18 Oct", po: 2, s: "now" },
+            { t: "Entry-fee payments", done: false, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Email and WhatsApp notifications", done: false, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Custom domains for academy sites", done: false, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "Self-serve plan upgrade", done: false, p: "2. Custom build and first live, 14 to 18 Oct", po: 2 },
+            { t: "UI kit page to try the whole design", d: "2026-12-05", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Tournament creation wizard inside the real Create tournament form", d: "2026-12-07", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "3D isometric arena step for table tennis", d: "2026-12-07", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Per-category prizes with his celebration clips", d: "2026-12-07", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "11-point game scores with walkover and retired", d: "2026-12-11", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Bracket tree for the public page and the admin, balanced connectors", d: "2026-12-11", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "League tables with the score-update popup", d: "2026-12-11", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Per-category draws", d: "2026-12-11", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Registration form with a share link", d: "2026-12-11", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Text scramble and reveal on every page and tab switch", d: "2026-12-11", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Self-hosted fonts: Space Grotesk, Archivo, Noto Sans", d: "2026-12-11", done: true, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Wizard for badminton, football, cricket and pickleball", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Light and dark theme with a sun and moon toggle, light default", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3, s: "now" },
+            { t: "One Login button with Player/Parent, Tournament organizer and Academy", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3, s: "now" },
+            { t: "Academy approval gate with Approve and Reject", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3, s: "now" },
+            { t: "Plans with student caps and an academy Student requests list", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3, s: "now" },
+            { t: "Website only on the Professional plan", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3, s: "now" },
+            { t: "Hidden plans removed", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3, s: "now" },
+            { t: "Unlimited free tournaments for organisers", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3, s: "now" },
+            { t: "Motion pass from his transition video", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3, s: "now" },
+            { t: "Public tournament page with category, Draw, Matches and Standings tabs", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3, s: "now" },
+            { t: "Self-scoring and umpire checkboxes on a match", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Umpire list by email with its own umpiring view", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Venue map location with a Get location button", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Smooth page transitions", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Google-only sign-in", done: false, p: "3. Playinga parity and the UI kit, 3 to 11 Dec", po: 3 },
+            { t: "Ten-tab tournament workspace", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Venues and courts", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Co-organiser and umpire grants with an Umpiring page", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "More options: Branding, Sponsors, Streams, Finances, Gallery", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Notification bell", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Role spec pages", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Test-only Sign in as, five demo roles", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "One shell for the whole app", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Every listed workflow driven end to end against the database", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Roam design restyle with palette, contrast and radius audits at zero", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Demo logins on every sign-in page", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Superadmin Forgot password with a recovery code", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Players page restyle with tiles and list parity", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "No player ID shown by default", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Design page with every component section", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Umpire desk seeded with the Winter Round Robin", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Collapsible and minimisable sidebar", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Manual walk-in entry", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Sign-in history", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Motion-only pass with reduced-motion frames identical to his build", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "A tournament page of its own, not a dropdown", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Player-centric view: own entry, category, next match, court and time, results, standing", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4, s: "now" },
+            { t: "Gap list against Playinga and STADIUM", done: false, p: "4. The Playinga-standard workspace, 14 to 16 Dec", po: 4 },
+            { t: "Deploy the waiting branch to Render", done: false, p: "5. Waiting on his word", po: 5, s: "now" },
+            { t: "Superadmin Google email and OAuth Client ID", done: false, p: "5. Waiting on his word", po: 5 },
+            { t: "Mobile sidebar fix: proper workspace fix or collapse on tournament pages", done: false, p: "5. Waiting on his word", po: 5 },
+            { t: "District and ranked/non-ranked fields", done: false, p: "5. Waiting on his word", po: 5 },
+            { t: "Overview as the academy landing page", done: false, p: "5. Waiting on his word", po: 5 },
+            { t: "Squarer or round phone icon tiles", done: false, p: "5. Waiting on his word", po: 5 },
+            { t: "Deciding set at 5", done: false, p: "5. Waiting on his word", po: 5 },
+            { t: "Groups threshold", done: false, p: "5. Waiting on his word", po: 5 },
+            { t: "Demo date", done: false, p: "5. Waiting on his word", po: 5 },
+            { t: "Brand kit sign-off and the logo files", done: false, p: "5. Waiting on his word", po: 5 },
+            { t: "Revoke the committed Firebase Admin key", done: false, p: "5. Waiting on his word", po: 5 }
         ],
         ELITESPIN: [
             { t: "Delete Payment shipped", d: "2026-12-05", done: true },
@@ -470,7 +567,7 @@
                 var live = docs.filter(function (d) { return !d.removed; });
                 var seeded = docs.some(function (d) { return /^seed\d+$/.test(d.id); });
                 var oldSeeds = docs.filter(function (d) { return /^seed\d+$/.test(d.id); })
-                    .some(function (d) { return (Number(d.seedv) || 0) < SEED_V; });
+                    .some(function (d) { return (Number(d.seedv) || 0) < seedV(code); });
                 if (SEEDS[code] && SEEDS[code].length && (oldSeeds || (!live.length && !seeded))) {
                     /* first open of this project: write the record's own list once */
                     var writes = SEEDS[code].map(function (s, i) {
@@ -478,11 +575,11 @@
                         var rec = {
                             id: id, title: s.t, date: s.d || "", done: !!s.done,
                             phase: s.p || "", po: Number(s.po) || 0, now: s.s === "now",
-                            order: i + 1, createdAt: 0, seedv: SEED_V
+                            order: i + 1, createdAt: 0, seedv: seedV(code)
                         };
                         return write(code, id, {
                             title: rec.title, date: rec.date, done: rec.done, order: rec.order,
-                            phase: rec.phase, po: rec.po, now: rec.now, createdAt: 0, seedv: SEED_V
+                            phase: rec.phase, po: rec.po, now: rec.now, createdAt: 0, seedv: seedV(code)
                         }).then(function () { return rec; });
                     });
                     return Promise.all(writes).then(function (made) {
