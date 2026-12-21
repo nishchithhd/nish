@@ -2206,3 +2206,36 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
         border-radius: 26px 26px 0 0;
     }
 }
+
+/* 1. the details sheet fits the viewport at every width: border-box so the padding is
+      inside the cap, and the cap measured against the visible viewport, so the sheet's
+      own body scrolls instead of the sheet running off the bottom of the screen */
+@media (max-width: 1023px) {
+    .hub-info.is-sheet {
+        box-sizing: border-box;
+        max-height: calc(100dvh - 88px);
+        height: auto;
+    }
+}
+@supports not (height: 100dvh) {
+    @media (max-width: 1023px) {
+        .hub-info.is-sheet { max-height: calc(100vh - 88px); }
+    }
+}
+
+/* 2. an empty project chat is compact: the page stops reserving a full screen of
+      height, so the card ends where its content ends and the composer follows it */
+@media (max-width: 1023px) {
+    .hub-chatpage:has(.hub-thread:empty) { height: auto; min-height: 0; }
+    .hub-chatpage:has(.hub-thread:empty) .hub-chat { flex: 0 0 auto; min-height: 0; }
+    .hub-chatpage:has(.hub-thread:empty) .hub-thread { flex: 0 0 auto; }
+    .hub-chatpage:has(.hub-thread:empty) .hub-composer { margin-top: 12px; }
+}
+
+/* 3. the plus sheet reads on any surface: its own fill and its own text colours, so a
+      white label never lands on a white card and a selected row keeps its contrast */
+.hub-dock-menu { background: #ffffff; box-shadow: 0 18px 44px rgba(18, 24, 38, 0.22), inset 0 0 0 1px rgba(24, 34, 64, 0.08); }
+.hub-dock-menu-item { color: #191532; }
+.hub-dock-menu-item .hub-tab-icon { color: #6f6a86; }
+.hub-dock-menu-item.active { background: #ebe5fc; color: #191532; }
+.hub-dock-menu-item.active .hub-tab-icon { color: #4c3ca8; }
