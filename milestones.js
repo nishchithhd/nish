@@ -545,6 +545,56 @@
         });
     }
 
+
+    /* Write a project's seed list once. Idempotent: every row has a fixed id, so a
+       repeat write replaces the same document instead of adding a second copy. */
+    function seedRows(code) {
+        var list_ = SEEDS[code] || [];
+        var writes = list_.map(function (s, i) {
+            var id = "seed" + (i + 1);
+            return write(code, id, {
+                title: s.t, date: s.d || "", done: !!s.done, order: i + 1,
+                phase: s.p || "", po: Number(s.po) || 0, now: s.s === "now",
+                createdAt: 0, seedv: seedV(code)
+            });
+        });
+        return Promise.all(writes);
+    }
+
+    /* The first open of a project used to sit on "Reading the milestones" while its
+       rows were written, which reads as broken on a big list. So every project's rows
+       are written in the background as soon as the hub loads, one project at a time,
+       and a project already written at this version is skipped without a read. */
+    function warm() {
+        if (!ready()) return;
+        var memo = {};
+        try { memo = JSON.parse(localStorage.getItem("nwh.milewarm") || "{}"); } catch (e) { memo = {}; }
+        var codes = Object.keys(SEEDS).filter(function (c) {
+            return SEEDS[c] && SEEDS[c].length && Number(memo[c] || 0) < seedV(c);
+        });
+        var i = 0;
+        function step() {
+            if (i >= codes.length) return;
+            var code = codes[i++];
+            list(code).then(function (docs) {
+                var live = docs.filter(function (d) { return !d.removed; });
+                var seeded = docs.some(function (d) { return /^seed\d+$/.test(d.id); });
+                var oldSeeds = docs.filter(function (d) { return /^seed\d+$/.test(d.id); })
+                    .some(function (d) { return (Number(d.seedv) || 0) < seedV(code); });
+                if (oldSeeds || (!live.length && !seeded)) return seedRows(code);
+            }).catch(function () {
+                return "skip";
+            }).then(function (r) {
+                if (r !== "skip") {
+                    memo[code] = seedV(code);
+                    try { localStorage.setItem("nwh.milewarm", JSON.stringify(memo)); } catch (e) {}
+                }
+                setTimeout(step, 350);
+            });
+        }
+        setTimeout(step, 900);
+    }
+
     function fmtDate(d) {
         if (!d) return "";
         var t = new Date(d + "T12:00:00");
@@ -764,24 +814,23 @@
                 var oldSeeds = docs.filter(function (d) { return /^seed\d+$/.test(d.id); })
                     .some(function (d) { return (Number(d.seedv) || 0) < seedV(code); });
                 if (SEEDS[code] && SEEDS[code].length && (oldSeeds || (!live.length && !seeded))) {
-                    /* first open of this project: write the record's own list once */
-                    var writes = SEEDS[code].map(function (s, i) {
-                        var id = "seed" + (i + 1);
-                        var rec = {
-                            id: id, title: s.t, date: s.d || "", done: !!s.done,
-                            phase: s.p || "", po: Number(s.po) || 0, now: s.s === "now",
-                            order: i + 1, createdAt: 0, seedv: seedV(code)
-                        };
-                        return write(code, id, {
-                            title: rec.title, date: rec.date, done: rec.done, order: rec.order,
-                            phase: rec.phase, po: rec.po, now: rec.now, createdAt: 0, seedv: seedV(code)
-                        }).then(function () { return rec; });
-                    });
-                    return Promise.all(writes).then(function (made) {
-                        if (!alive) return;
-                        rows = made;
-                        sort();
-                        render();
+                    /* the record's own list is written once; the page shows it as soon
+                       as the writes land, and the background warm pass normally has it
+                       already, so this branch rarely waits */
+                    return seedRows(code).then(function () {
+                        return list(code).then(function (again) {
+                            if (!alive) return;
+                            rows = again.filter(function (d) { return !d.removed; }).map(function (d) {
+                                return {
+                                    id: d.id, title: d.title || "", date: d.date || "",
+                                    done: !!d.done, phase: d.phase || "", po: Number(d.po) || 0,
+                                    now: !!d.now, order: Number(d.order) || 0,
+                                    createdAt: Number(d.createdAt) || 0
+                                };
+                            }).filter(function (r) { return r.title; });
+                            sort();
+                            render();
+                        });
                     });
                 }
                 rows = live.map(function (d) {
@@ -813,5 +862,11 @@
         return function () { alive = false; };
     }
 
-    window.NWHMile = { mount: mount, list: list, ready: ready };
+    window.NWHMile = { mount: mount, list: list, ready: ready, warm: warm };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", warm);
+    } else {
+        warm();
+    }
 })();
