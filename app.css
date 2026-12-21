@@ -1437,16 +1437,23 @@ body, .hub-stage {
         background: #fbfafd;
         -webkit-backdrop-filter: blur(26px) saturate(160%);
         backdrop-filter: blur(26px) saturate(160%);
-        box-shadow: 0 -18px 50px rgba(24, 34, 64, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(24, 34, 64, 0.06);
+        box-shadow:
+            0 0 0 100vmax rgba(18, 24, 38, 0.30),
+            0 -18px 50px rgba(24, 34, 64, 0.18),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            inset 0 0 0 1px rgba(24, 34, 64, 0.06);
     }
     .hub-info.is-sheet > * { flex: 0 0 auto; width: 100%; min-width: 0; }
     .hub-info.is-sheet .hub-info-close { align-self: flex-end; width: auto; }
     .hub-info.is-sheet .hub-info-head { flex-wrap: wrap; gap: 6px; }
     .hub-info.is-sheet .hub-info-stats { display: flex; flex-direction: column; gap: 8px; }
     .hub-info.is-sheet .hub-info-props li {
-        flex-wrap: wrap; justify-content: flex-start; gap: 2px 10px; overflow-wrap: anywhere;
+        flex-wrap: wrap; justify-content: space-between; column-gap: 10px; row-gap: 2px;
+        overflow-wrap: anywhere;
     }
-    .hub-info.is-sheet .hub-info-props strong { text-align: left; min-width: 0; overflow-wrap: anywhere; }
+    .hub-info.is-sheet .hub-info-props strong {
+        text-align: right; margin-left: auto; min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+    }
     .hub-info.is-sheet .hub-info-block,
     .hub-info.is-sheet .hub-info-foot,
     .hub-info.is-sheet .hub-info-title { overflow-wrap: anywhere; }
@@ -1465,12 +1472,10 @@ body, .hub-stage {
 }
 @media (max-width: 1023px) {
     .hub-info.is-sheet { z-index: 400; }
-    .hub-info.is-sheet::before {
-        content: ''; position: fixed; inset: 0; z-index: -1;
-        background: rgba(18, 24, 38, 0.30);
-        -webkit-backdrop-filter: blur(2px);
-        backdrop-filter: blur(2px);
-    }
+    /* the dim behind the sheet is a shadow spread, not a negative-z pseudo: a
+       negative-z child paints above its parent's own background, which is what put
+       the page on top of the sheet's text. A shadow is painted behind it. */
+    .hub-info.is-sheet::before { content: none; }
 }
 
 /* the shell fills the window: the rails run the full column and the centre
