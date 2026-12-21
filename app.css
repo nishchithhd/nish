@@ -1479,17 +1479,22 @@ body, .hub-stage {
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
         scrollbar-width: thin;
-        padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
-        max-height: min(74vh, calc(100vh - 180px));
+        padding-bottom: max(26px, env(safe-area-inset-bottom, 0px));
+        max-height: min(70vh, calc(100vh - 200px));
     }
+    /* the Close row is the sheet's own top edge: it holds still while the body
+       scrolls under it, so the control is always reachable and the rounded top of
+       the surface never moves */
+    .hub-info.is-sheet { padding-top: 0; }
     .hub-info.is-sheet .hub-info-close {
         position: sticky; top: 0; z-index: 3;
         align-self: stretch; width: 100%; text-align: right;
-        margin: -16px -14px 0; padding: 14px 14px 10px;
-        background: linear-gradient(#fbfafd 62%, rgba(251, 250, 253, 0.94));
+        margin: 0; padding: 13px 0 10px;
+        background: #fbfafd;
         border-radius: 24px 24px 0 0;
-        box-shadow: 0 10px 12px -10px rgba(18, 24, 38, 0.22);
+        box-shadow: 0 8px 10px -8px rgba(18, 24, 38, 0.20);
     }
+    .hub-info.is-sheet .hub-info-title { flex: 1 1 auto; min-width: 0; }
     .hub-info.is-sheet .hub-info-more { flex: 0 0 auto; }
 }
 
