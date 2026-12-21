@@ -1447,17 +1447,26 @@ body, .hub-stage {
     .hub-info.is-sheet .hub-info-close { align-self: flex-end; width: auto; }
     .hub-info.is-sheet .hub-info-head { flex-wrap: wrap; gap: 6px; }
     .hub-info.is-sheet .hub-info-stats { display: flex; flex-direction: column; gap: 8px; }
+    /* the rows were laid out as plain blocks, so a label and its value ran together
+       as one word; each pair is a flex row now, the value held to the right and
+       wrapping under the label when it is long */
     .hub-info.is-sheet .hub-info-props li {
-        flex-wrap: wrap; justify-content: space-between; column-gap: 10px; row-gap: 2px;
+        display: flex; flex-wrap: wrap; align-items: baseline;
+        justify-content: space-between; column-gap: 10px; row-gap: 2px;
         overflow-wrap: anywhere;
     }
+    .hub-info.is-sheet .hub-info-props strong { display: block; }
     .hub-info.is-sheet .hub-info-props strong {
         text-align: right; margin-left: auto; min-width: 0; max-width: 100%; overflow-wrap: anywhere;
     }
     .hub-info.is-sheet .hub-info-block,
     .hub-info.is-sheet .hub-info-foot,
     .hub-info.is-sheet .hub-info-title { overflow-wrap: anywhere; }
-    .hub-info.is-sheet .hub-info-tags { flex-wrap: wrap; }
+    .hub-info.is-sheet .hub-info-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hub-info.is-sheet .hub-info-block-title { display: block; margin: 10px 0 6px; }
+    .hub-info.is-sheet .hub-info-stat-label,
+    .hub-info.is-sheet .hub-info-stat-value { display: block; }
+    .hub-info.is-sheet .hub-info-foot-row { display: block; }
 }
 
 /* the page transition leaves a transform behind, which would trap a fixed
