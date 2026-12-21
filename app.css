@@ -1509,7 +1509,8 @@ body, .hub-stage {
     will-change: auto !important;
 }
 @media (max-width: 1023px) {
-    .hub-info.is-sheet { z-index: 400; }
+    /* the sheet sits behind the floating dock, so the bar stays on top of it */
+    .hub-info.is-sheet { z-index: 20; }
     /* the dim behind the sheet is a shadow spread, not a negative-z pseudo: a
        negative-z child paints above its parent's own background, which is what put
        the page on top of the sheet's text. A shadow is painted behind it. */
