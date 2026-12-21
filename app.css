@@ -1426,6 +1426,32 @@ body, .hub-stage {
 }
 .hub-info-close { display: none; }
 @media (max-width: 1023px) { .hub-info.is-sheet .hub-info-close { display: block; } }
+/* the details sheet: a surface of its own and one column that cannot collide.
+   It was laid out as a row, so its blocks sat side by side and squeezed into each
+   other, and it had no fill of its own, so the page underneath read through the
+   text. The blur stays as the backdrop; the sheet itself is opaque. */
+@media (max-width: 1023px) {
+    .hub-info.is-sheet {
+        flex-direction: column;
+        gap: 10px;
+        background: #fbfafd;
+        -webkit-backdrop-filter: blur(26px) saturate(160%);
+        backdrop-filter: blur(26px) saturate(160%);
+        box-shadow: 0 -18px 50px rgba(24, 34, 64, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(24, 34, 64, 0.06);
+    }
+    .hub-info.is-sheet > * { flex: 0 0 auto; width: 100%; min-width: 0; }
+    .hub-info.is-sheet .hub-info-close { align-self: flex-end; width: auto; }
+    .hub-info.is-sheet .hub-info-head { flex-wrap: wrap; gap: 6px; }
+    .hub-info.is-sheet .hub-info-stats { display: flex; flex-direction: column; gap: 8px; }
+    .hub-info.is-sheet .hub-info-props li {
+        flex-wrap: wrap; justify-content: flex-start; gap: 2px 10px; overflow-wrap: anywhere;
+    }
+    .hub-info.is-sheet .hub-info-props strong { text-align: left; min-width: 0; overflow-wrap: anywhere; }
+    .hub-info.is-sheet .hub-info-block,
+    .hub-info.is-sheet .hub-info-foot,
+    .hub-info.is-sheet .hub-info-title { overflow-wrap: anywhere; }
+    .hub-info.is-sheet .hub-info-tags { flex-wrap: wrap; }
+}
 
 /* the page transition leaves a transform behind, which would trap a fixed
    sheet inside the page box; while the details sheet is open the page layer
