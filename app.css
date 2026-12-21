@@ -2245,3 +2245,9 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-chatpage:has(.hub-chat-empty) .hub-chat { flex: 0 0 auto; min-height: 0; }
 .hub-chatpage:has(.hub-chat-empty) .hub-thread:empty { display: none; }
 .hub-chatpage:has(.hub-chat-empty) .hub-composer { margin-top: 14px; }
+
+/* The plus sheet's dark-glass dimming layers were painted by its own
+   ::before/::after at z-index -1, over the white fill the light sheet sets.
+   That is what made white-on-#191532 render as grey-on-grey. */
+.hub-dock-menu::before,
+.hub-dock-menu::after { background: none; box-shadow: none; }
