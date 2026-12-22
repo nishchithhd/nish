@@ -1345,7 +1345,9 @@ body, .hub-stage {
 }
 @media (min-width: 1440px) {
     [data-page="/"] .hub-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    [data-page="/"] .hub-main > .hub-card:nth-of-type(2) { grid-column: auto; }
+    /* the proposals card carries a title, a paragraph and two buttons, so it holds
+       two columns here; a single column squeezed its text to one word a line */
+    [data-page="/"] .hub-main > .hub-card:nth-of-type(2) { grid-column: span 2; }
     [data-page="/"] .hub-main > .hub-card:last-of-type { grid-column: 1 / -1; }
 }
 
