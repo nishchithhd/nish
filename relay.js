@@ -148,6 +148,9 @@
                 if (bytes <= 600 * 1024) {
                     fields.audio = audio.data;
                     fields.audioMime = audio.mime || "audio/webm";
+                    /* No words with the note means the relay has to read them
+                       from the audio when it answers. */
+                    if (audio.needsTranscript && !text) fields.needsTranscript = true;
                 }
             }
             return fetch(url(path), {
