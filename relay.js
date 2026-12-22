@@ -139,8 +139,16 @@
             };
             if (shot) fields.image = shot;
             if (audio && audio.data) {
-                fields.audio = audio.data;
-                fields.audioMime = audio.mime || "audio/webm";
+                /* A document cannot exceed 1 MiB, and base64 costs a third more,
+                   so a note rides on the row only while it is small enough. A
+                   longer one travels as its transcript alone, never as a write
+                   that might fail. */
+                var b64 = String(audio.data).split(",")[1] || "";
+                var bytes = Math.floor(b64.length * 3 / 4);
+                if (bytes <= 600 * 1024) {
+                    fields.audio = audio.data;
+                    fields.audioMime = audio.mime || "audio/webm";
+                }
             }
             return fetch(url(path), {
                 method: "PATCH",
