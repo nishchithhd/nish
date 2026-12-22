@@ -92,6 +92,27 @@
         });
     }
 
+    /* One fire-and-forget ping, sent the moment a message is written, so the
+       relay wakes in seconds instead of waiting for its next check. It carries
+       the thread name and the message id and nothing else: what he typed never
+       travels this way, and the relay reads the message from Firestore. A
+       failure here is swallowed on purpose. The thread still works, and the
+       relay's standing check still answers. */
+    function ping(code, id) {
+        var endpoint = CFG.pingUrl;
+        if (!endpoint) return;
+        try {
+            fetch(endpoint, {
+                method: "POST",
+                mode: "no-cors",
+                cache: "no-store",
+                keepalive: true,
+                headers: { "Content-Type": "text/plain;charset=UTF-8" },
+                body: JSON.stringify({ t: code, m: id })
+            }).catch(function () {});
+        } catch (e) {}
+    }
+
     /* What he typed, and a photo if one came with it, goes up. Resolves with
        the message id, or throws. */
     function send(code, text, image) {
@@ -113,6 +134,9 @@
                 body: JSON.stringify({ fields: toFields(fields) })
             }).then(function (r) {
                 if (!r.ok) throw new Error("send-" + r.status);
+                /* The message is stored. Tell the relay, without waiting for
+                   an answer and without letting a failure reach the caller. */
+                ping(code, id);
                 return id;
             });
         });
