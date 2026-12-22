@@ -2405,3 +2405,18 @@ body.nwh-chat-open .hub-chatbubble,body.nwh-full-chat .hub-chatbubble{display:no
 .hub-attach-item{display:block;width:100%;text-align:left;border:0;background:transparent;font:inherit;font-size:14px;color:inherit;padding:9px 10px;border-radius:8px;cursor:pointer}
 .hub-attach-item:hover{background:rgba(124,92,240,.10)}
 .hub-composer-tools{padding:0}
+
+/* 2026-12-22: the details sheet at 320 ended on the screen's last pixel row, so its
+   bottom edge was never on screen and it read as running off the bottom. It now sits
+   clear of the dock with its own bottom edge visible, and its body scrolls inside a
+   cap measured against the visible viewport, so no row is ever below the fold. */
+@media (max-width: 1023px) {
+    .hub-info.is-sheet {
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: 16px;
+        border-radius: 26px;
+        max-height: calc(100dvh - 184px);
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+}
