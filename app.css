@@ -2389,3 +2389,15 @@ body.nwh-chat-open .hub-chatbubble,body.nwh-full-chat .hub-chatbubble{display:no
 
 /* a voice note plays where a photo would show */
 .hub-msg-media audio.hub-audio{width:100%;max-width:280px;height:38px;display:block}
+
+/* one line beside the send arrow: the mic, the attachment button, the send arrow */
+.hub-composer-beside{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-bottom:4px}
+.hub-composer-beside .hub-icon-btn{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;background:rgba(24,34,64,.05);color:var(--ink-2);box-shadow:inset 0 0 0 1px rgba(24,34,64,.07)}
+.hub-composer-beside .hub-icon-btn:hover{background:rgba(24,34,64,.09);color:var(--ink)}
+.hub-composer-beside .hub-icon-btn.is-on{background:rgba(124,92,240,.16);color:#4a35b8}
+.hub-composer-beside .hub-icon-btn[disabled]{opacity:.45;cursor:not-allowed}
+.hub-attach-wrap{position:relative}
+.hub-attach-menu{position:absolute;right:0;bottom:calc(100% + 8px);z-index:6;min-width:136px;background:#fff;border-radius:12px;box-shadow:0 14px 36px rgba(20,26,50,.20);border:1px solid rgba(24,34,64,.08);padding:5px}
+.hub-attach-item{display:block;width:100%;text-align:left;border:0;background:transparent;font:inherit;font-size:14px;color:inherit;padding:9px 10px;border-radius:8px;cursor:pointer}
+.hub-attach-item:hover{background:rgba(124,92,240,.10)}
+.hub-composer-tools{padding:0}
