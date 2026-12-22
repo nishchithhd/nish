@@ -51,8 +51,15 @@
         return out;
     }
 
+    /* The thread's address in Firestore, and the same spelling everywhere it
+       travels: the project codes are upper case in the app, the paths are
+       lower case, so one helper makes both agree. */
+    function slug(code) {
+        return String(code).toLowerCase().replace(/[^a-z0-9_-]/g, "");
+    }
+
     function threadPath(code) {
-        return "/threads/" + encodeURIComponent(String(code).toLowerCase().replace(/[^a-z0-9_-]/g, "")) ;
+        return "/threads/" + encodeURIComponent(slug(code));
     }
 
     /* A photo is downscaled in the browser before it goes up: one Firestore
@@ -94,7 +101,8 @@
 
     /* One fire-and-forget ping, sent the moment a message is written, so the
        relay wakes in seconds instead of waiting for its next check. It carries
-       the thread name and the message id and nothing else: what he typed never
+       the thread's own address, lower case exactly as Firestore spells it, and
+       the message id, and nothing else: what he typed never
        travels this way, and the relay reads the message from Firestore. A
        failure here is swallowed on purpose. The thread still works, and the
        relay's standing check still answers. */
@@ -108,7 +116,7 @@
                 cache: "no-store",
                 keepalive: true,
                 headers: { "Content-Type": "text/plain;charset=UTF-8" },
-                body: JSON.stringify({ t: code, m: id })
+                body: JSON.stringify({ t: slug(code), m: id })
             }).catch(function () {});
         } catch (e) {}
     }
