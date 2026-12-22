@@ -121,9 +121,11 @@
         } catch (e) {}
     }
 
-    /* What he typed, and a photo if one came with it, goes up. Resolves with
-       the message id, or throws. */
-    function send(code, text, image) {
+    /* What he typed, and a photo or a voice note if one came with it, goes up
+       in one write: the row holds the words, the photo and the note before the
+       ping goes out, so nothing ever pings a row that is still missing what he
+       sent. Resolves with the message id, or throws. */
+    function send(code, text, image, audio) {
         if (!ready()) return Promise.reject(new Error("no-config"));
         var id = newId();
         var path = threadPath(code) + "/messages/" + id;
@@ -136,6 +138,10 @@
                 answered: false
             };
             if (shot) fields.image = shot;
+            if (audio && audio.data) {
+                fields.audio = audio.data;
+                fields.audioMime = audio.mime || "audio/webm";
+            }
             return fetch(url(path), {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
@@ -216,15 +222,17 @@
         }
         return messages
             .filter(function (m) {
-                return m && ((typeof m.text === "string" && m.text !== "") || (m.image && typeof m.image === "string"));
+                return m && ((typeof m.text === "string" && m.text !== "")
+                    || (m.image && typeof m.image === "string")
+                    || (m.audio && typeof m.audio === "string"));
             })
             .sort(function (a, b) { return (Number(a.sentAt) || 0) - (Number(b.sentAt) || 0); })
             .map(function (m) {
-                var list = (byId[m.id] || []).filter(function (r) { return r.text || r.image; });
+                var list = (byId[m.id] || []).filter(function (r) { return r.text || r.image || r.audio; });
                 list.sort(function (a, b) { return (Number(a.sentAt) || 0) - (Number(b.sentAt) || 0); });
                 return {
                     id: m.id, text: m.text || "", at: m.at || "", sentAt: Number(m.sentAt) || 0,
-                    image: m.image || "", replies: list
+                    image: m.image || "", audio: m.audio || "", audioMime: m.audioMime || "", replies: list
                 };
             });
     }
