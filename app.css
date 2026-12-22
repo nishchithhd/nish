@@ -2386,3 +2386,6 @@ body.nwh-chat-open .hub-chatbubble,body.nwh-full-chat .hub-chatbubble{display:no
  .hub-thread,.hub-chatpanel-body{scrollbar-width:none;-ms-overflow-style:none}
  .hub-thread::-webkit-scrollbar,.hub-chatpanel-body::-webkit-scrollbar{display:none;width:0;height:0}
 }
+
+/* a voice note plays where a photo would show */
+.hub-msg-media audio.hub-audio{width:100%;max-width:280px;height:38px;display:block}
