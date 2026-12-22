@@ -2387,8 +2387,10 @@ body.nwh-chat-open .hub-chatbubble,body.nwh-full-chat .hub-chatbubble{display:no
  .hub-thread::-webkit-scrollbar,.hub-chatpanel-body::-webkit-scrollbar{display:none;width:0;height:0}
 }
 
-/* a voice note plays where a photo would show */
-.hub-msg-media audio.hub-audio{width:100%;max-width:280px;height:38px;display:block}
+/* a voice note plays where a photo would show: an image has its own width, an
+   audio element does not, so it is given one rather than sized by its parent */
+.hub-msg-media{min-width:0}
+.hub-msg-media audio.hub-audio{display:block;width:240px;max-width:100%;height:40px}
 
 /* one line beside the send arrow: the mic, the attachment button, the send arrow */
 .hub-composer-beside{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-bottom:4px}
