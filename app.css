@@ -2420,3 +2420,23 @@ body.nwh-chat-open .hub-chatbubble,body.nwh-full-chat .hub-chatbubble{display:no
         box-sizing: border-box;
     }
 }
+
+/* 2026-12-23: the fact tiles (CODE, STAGE, NEXT, BLOCKER, DEADLINE) had no interior,
+   so their label and value sat on the tile's own edge, and a long value could reach
+   past it. One interior and one gap, the same on every card that uses these tiles,
+   and values that stay inside their tile at any width. */
+.hub-facts { gap: 10px; }
+.hub-facts > div { padding: 12px 14px; min-width: 0; }
+.hub-facts .hub-fact-label { margin: 0 0 4px; }
+.hub-facts .hub-fact-value { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+.hub-facts .hub-fact-wide { grid-column: 1 / -1; }
+.hub-facts .hub-deadline-row { gap: 10px; align-items: center; }
+.hub-facts .hub-deadline-row .hub-input { flex: 1 1 160px; width: auto; min-width: 0; max-width: 100%; }
+.hub-facts .hub-deadline-row .hub-btn { flex: 0 0 auto; }
+
+/* below 900 the tiles were two per row, which left a value about 95px wide: a domain
+   or a long stage broke mid-word. One tile per row on a phone, the same interior and
+   the same gap as everywhere else. */
+@media (max-width: 899px) {
+    .hub-facts { grid-template-columns: minmax(0, 1fr); }
+}
